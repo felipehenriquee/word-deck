@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { useTranslation } from 'react-i18next'
 
 import { MiniCard } from '@/features/cards/components/MiniCard'
 import { CARDS_PER_BOOSTER, type WordCardData } from '@/features/cards/types/card'
@@ -40,8 +41,9 @@ export function BoosterPack({
   onOpen,
   allowReset = false,
   onReset,
-  resetLabel = 'Fechar e abrir de novo',
+  resetLabel,
 }: BoosterPackProps) {
+  const { t } = useTranslation()
   const [opened, setOpened] = useState(false)
   const [containerRef, containerWidth] = useElementWidth<HTMLDivElement>()
   const scale = containerWidth ? Math.min(1, containerWidth / STAGE_W) : 1
@@ -83,7 +85,7 @@ export function BoosterPack({
           type="button"
           onClick={open}
           disabled={opened}
-          aria-label="Abrir booster"
+          aria-label={t('booster.open')}
           className={`absolute left-[110px] top-[260px] z-[2] h-[460px] w-[300px] text-left drop-shadow-booster focus-visible:outline focus-visible:outline-4 focus-visible:outline-offset-4 focus-visible:outline-link ${
             opened ? 'cursor-default' : 'cursor-pointer'
           }`}
@@ -190,9 +192,7 @@ export function BoosterPack({
 
         <div className="absolute left-0 top-[728px] z-[3] flex w-[520px] justify-center">
           {!opened && (
-            <span className="text-[14px] font-semibold text-muted">
-              Clique no booster para rasgar
-            </span>
+            <span className="text-[14px] font-semibold text-muted">{t('booster.tapToTear')}</span>
           )}
           {opened && allowReset && (
             <button
@@ -200,7 +200,7 @@ export function BoosterPack({
               onClick={reset}
               className="min-h-8 px-2 text-[14px] font-bold text-link underline"
             >
-              {resetLabel}
+              {resetLabel ?? t('booster.reset')}
             </button>
           )}
         </div>

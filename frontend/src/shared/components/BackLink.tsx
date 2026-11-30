@@ -1,6 +1,8 @@
 import { Link } from 'react-router-dom'
+import { useTranslation } from 'react-i18next'
 
-export function BackLink({ to = '/', label = 'Voltar' }: { to?: string; label?: string }) {
+export function BackLink({ to = '/', label }: { to?: string; label?: string }) {
+  const { t } = useTranslation()
   return (
     <Link
       to={to}
@@ -19,7 +21,7 @@ export function BackLink({ to = '/', label = 'Voltar' }: { to?: string; label?: 
       >
         <path d="M15 5 L8 12 L15 19" />
       </svg>
-      {label}
+      {label ?? t('common.back')}
     </Link>
   )
 }

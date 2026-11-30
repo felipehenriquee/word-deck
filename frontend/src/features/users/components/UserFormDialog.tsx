@@ -1,4 +1,5 @@
 import { useEffect, useState, type FormEvent } from 'react'
+import { useTranslation } from 'react-i18next'
 
 import { Modal } from '@/shared/components/Modal'
 import { PillButton } from '@/shared/components/PillButton'
@@ -17,6 +18,7 @@ interface UserFormDialogProps {
 }
 
 export function UserFormDialog({ open, editingUser, onClose, onSubmit }: UserFormDialogProps) {
+  const { t } = useTranslation()
   const [form, setForm] = useState<CreateUserPayload>(emptyForm)
 
   useEffect(() => {
@@ -38,7 +40,7 @@ export function UserFormDialog({ open, editingUser, onClose, onSubmit }: UserFor
     onSubmit(form)
   }
 
-  const title = editingUser ? 'Editar usuário' : 'Novo usuário'
+  const title = editingUser ? t('users.editTitle') : t('users.createTitle')
 
   return (
     <Modal open={open} onClose={onClose} label={title}>
@@ -49,14 +51,14 @@ export function UserFormDialog({ open, editingUser, onClose, onSubmit }: UserFor
         <h2 className="text-[18px] font-extrabold uppercase tracking-[3px]">{title}</h2>
 
         <TextField
-          label="Nome"
+          label={t('users.name')}
           value={form.name}
           onChange={(e) => setForm({ ...form, name: e.target.value })}
           required
         />
         <TextField
-          label="E-mail"
-          type="email"
+          label={t('users.email')}
+          type="text"
           value={form.email}
           onChange={(e) => setForm({ ...form, email: e.target.value })}
           required
@@ -64,7 +66,7 @@ export function UserFormDialog({ open, editingUser, onClose, onSubmit }: UserFor
 
         <div className="flex flex-col gap-1.5">
           <label htmlFor="user-role" className="text-[13px] font-bold">
-            Papel
+            {t('users.role')}
           </label>
           <select
             id="user-role"
@@ -87,15 +89,15 @@ export function UserFormDialog({ open, editingUser, onClose, onSubmit }: UserFor
             onChange={(e) => setForm({ ...form, active: e.target.checked })}
             className="size-5 accent-brand-purple"
           />
-          Ativo
+          {t('users.active')}
         </label>
 
         <div className="mt-2 flex flex-wrap justify-end gap-3">
           <PillButton variant="secondary" size="md" onClick={onClose}>
-            Cancelar
+            {t('common.cancel')}
           </PillButton>
           <PillButton type="submit" size="md">
-            Salvar
+            {t('common.save')}
           </PillButton>
         </div>
       </form>

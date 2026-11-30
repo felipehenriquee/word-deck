@@ -1,3 +1,5 @@
+import { useTranslation } from 'react-i18next'
+
 import { AppTopBar } from '@/shared/components/AppTopBar'
 import { ComingSoonPanel } from '@/shared/components/ComingSoonPanel'
 import { PageTitle } from '@/shared/components/PageTitle'
@@ -5,17 +7,15 @@ import { PillLink } from '@/shared/components/PillButton'
 
 /** Treinar: escrever frases com as cartas e ganhar pontos. Lógica vem depois. */
 export function TrainPage() {
+  const { t } = useTranslation()
   return (
     <>
       <AppTopBar backTo="/" />
       <main className="mt-6 flex flex-col gap-8">
-        <PageTitle
-          title="Treinar"
-          subtitle="Use as palavras do seu deck em frases e ganhe pontos"
-        />
+        <PageTitle title={t('train.title')} subtitle={t('train.subtitle')} />
         <ComingSoonPanel
-          title="Modo treino"
-          description="Você vai sortear cartas do seu deck e escrever frases em inglês usando cada palavra. Quanto mais difícil a palavra, mais pontos."
+          title={t('train.panelTitle')}
+          description={t('train.panelDescription')}
           icon={
             <svg
               aria-hidden="true"
@@ -33,7 +33,7 @@ export function TrainPage() {
           }
         >
           <PillLink to="/deck" variant="secondary" size="md">
-            Revisar meu deck
+            {t('train.reviewDeck')}
           </PillLink>
         </ComingSoonPanel>
       </main>

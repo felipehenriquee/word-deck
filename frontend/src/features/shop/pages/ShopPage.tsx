@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from 'react'
+import { useTranslation } from 'react-i18next'
 
 import { BoosterPack } from '@/features/cards/components/BoosterPack'
 import { cardService } from '@/features/cards/services/cardService'
@@ -9,6 +10,7 @@ import { PageTitle } from '@/shared/components/PageTitle'
 import { PillLink } from '@/shared/components/PillButton'
 
 export function ShopPage() {
+  const { t } = useTranslation()
   const fetchDeck = useDeckStore((state) => state.fetchDeck)
   const addCards = useDeckStore((state) => state.addCards)
 
@@ -44,14 +46,14 @@ export function ShopPage() {
       <AppTopBar backTo="/" />
 
       <main className="mt-6 flex flex-col items-center gap-4">
-        <PageTitle title="Loja de boosters" subtitle="Rasgue o booster e ganhe 4 cartas novas" />
+        <PageTitle title={t('shop.title')} subtitle={t('shop.subtitle')} />
 
         {error && (
           <p
             role="alert"
             className="rounded-[14px] bg-tint px-4 py-3 text-center text-[14px] font-semibold"
           >
-            Não foi possível carregar o booster: {error}
+            {t('shop.loadError', { error })}
           </p>
         )}
 
@@ -62,16 +64,16 @@ export function ShopPage() {
             onOpen={handleOpen}
             allowReset
             onReset={loadBooster}
-            resetLabel="Abrir outro booster"
+            resetLabel={t('shop.openAnother')}
           />
         )}
 
         <p aria-live="polite" className="min-h-6 text-center text-[14px] font-semibold text-muted">
-          {opened && 'As cartas foram adicionadas ao seu deck.'}
+          {opened && t('shop.added')}
         </p>
         {opened && (
           <PillLink to="/deck" variant="secondary" size="md">
-            Ver meu deck
+            {t('shop.viewDeck')}
           </PillLink>
         )}
       </main>

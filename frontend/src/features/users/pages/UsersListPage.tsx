@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { useTranslation } from 'react-i18next'
 
 import { useUserStore } from '@/features/users/store/userStore'
 import { UserFormDialog } from '@/features/users/components/UserFormDialog'
@@ -43,6 +44,7 @@ const EDIT_ICON = 'M4 20 L8 19 L19 8 L16 5 L5 16 Z M14 7 L17 10'
 const DELETE_ICON = 'M4 7 H20 M9 7 V4 H15 V7 M6 7 L7 20 H17 L18 7 M10 11 V16 M14 11 V16'
 
 export function UsersListPage() {
+  const { t } = useTranslation()
   const items = useUserStore((state) => state.items)
   const loading = useUserStore((state) => state.loading)
   const error = useUserStore((state) => state.error)
@@ -78,7 +80,7 @@ export function UsersListPage() {
   }
 
   async function handleDelete(user: User) {
-    if (confirm(`Remover ${user.name}?`)) {
+    if (confirm(t('users.confirmRemove', { name: user.name }))) {
       await remove(user.id)
     }
   }
@@ -86,9 +88,9 @@ export function UsersListPage() {
   return (
     <div>
       <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-        <h1 className="text-[22px] font-extrabold uppercase tracking-[3px]">Usuários</h1>
+        <h1 className="text-[22px] font-extrabold uppercase tracking-[3px]">{t('users.title')}</h1>
         <PillButton size="md" onClick={openCreate}>
-          + Novo usuário
+          {t('users.newUser')}
         </PillButton>
       </div>
 
@@ -104,12 +106,12 @@ export function UsersListPage() {
           <table className="w-full min-w-[560px] text-left text-[14px]">
             <thead>
               <tr className="border-b border-line text-[11px] font-extrabold uppercase tracking-[1.5px] text-muted">
-                <th className="px-4 py-3">Nome</th>
-                <th className="px-4 py-3">E-mail</th>
-                <th className="px-4 py-3">Papel</th>
-                <th className="px-4 py-3">Status</th>
+                <th className="px-4 py-3">{t('users.name')}</th>
+                <th className="px-4 py-3">{t('users.email')}</th>
+                <th className="px-4 py-3">{t('users.role')}</th>
+                <th className="px-4 py-3">{t('users.status')}</th>
                 <th className="px-4 py-3">
-                  <span className="sr-only">Ações</span>
+                  <span className="sr-only">{t('common.actions')}</span>
                 </th>
               </tr>
             </thead>
@@ -128,17 +130,17 @@ export function UsersListPage() {
                         user.active ? 'bg-type-animal text-white' : 'bg-tint text-muted'
                       }`}
                     >
-                      {user.active ? 'ATIVO' : 'INATIVO'}
+                      {user.active ? t('users.activeBadge') : t('users.inactiveBadge')}
                     </span>
                   </td>
                   <td className="px-2 py-1 text-right">
                     <IconButton
-                      label={`Editar ${user.name}`}
+                      label={t('users.edit', { name: user.name })}
                       onClick={() => openEdit(user)}
                       path={EDIT_ICON}
                     />
                     <IconButton
-                      label={`Remover ${user.name}`}
+                      label={t('users.remove', { name: user.name })}
                       onClick={() => handleDelete(user)}
                       path={DELETE_ICON}
                     />
@@ -150,9 +152,7 @@ export function UsersListPage() {
         </div>
 
         {!loading && items.length === 0 && (
-          <p className="p-6 text-center text-[14px] font-semibold text-muted">
-            Nenhum usuário cadastrado.
-          </p>
+          <p className="p-6 text-center text-[14px] font-semibold text-muted">{t('users.empty')}</p>
         )}
       </div>
 

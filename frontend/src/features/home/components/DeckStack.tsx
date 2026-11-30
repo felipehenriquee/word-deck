@@ -1,5 +1,6 @@
 import { useId } from 'react'
 import { Link } from 'react-router-dom'
+import { useTranslation } from 'react-i18next'
 
 import { CardBack } from '@/features/cards/components/CardBack'
 import { CARD_TYPES } from '@/features/cards/constants/cardTypes'
@@ -17,13 +18,14 @@ interface DeckStackProps {
  * A pilha inteira é um link para o deck.
  */
 export function DeckStack({ count, to = '/deck' }: DeckStackProps) {
+  const { t } = useTranslation()
   const gradientId = useId()
-  const countLabel = count === null ? '…' : `${count} ${count === 1 ? 'carta' : 'cartas'}`
+  const countLabel = count === null ? '…' : t('common.cardCount', { count })
 
   return (
     <Link
       to={to}
-      aria-label={`Meu deck, ${countLabel}. Abrir deck`}
+      aria-label={t('home.deckAriaLabel', { count: countLabel })}
       className="group relative flex flex-col items-center rounded-[24px] px-6 py-4 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-4 focus-visible:outline-link"
     >
       {/* Anéis decorativos */}
@@ -72,10 +74,10 @@ export function DeckStack({ count, to = '/deck' }: DeckStackProps) {
       </div>
 
       <span className="relative mt-8 text-[20px] font-extrabold tracking-[4px] text-ink">
-        MEU DECK
+        {t('home.myDeck')}
       </span>
       <span className="relative mt-1 text-[14px] font-semibold text-muted">
-        {countLabel} · toque para ver
+        {t('home.tapToView', { count: countLabel })}
       </span>
     </Link>
   )

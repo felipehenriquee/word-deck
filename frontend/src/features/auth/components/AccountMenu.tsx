@@ -1,10 +1,13 @@
 import { useEffect, useId, useRef, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
+import { useTranslation } from 'react-i18next'
 
 import { useAuthStore } from '@/features/auth/store/authStore'
+import { LanguageSwitcher } from '@/shared/components/LanguageSwitcher'
 
 /** Botão redondo da conta (degradê da marca) com menu: usuário, admin e sair. */
 export function AccountMenu() {
+  const { t } = useTranslation()
   const navigate = useNavigate()
   const user = useAuthStore((state) => state.user)
   const logout = useAuthStore((state) => state.logout)
@@ -38,7 +41,7 @@ export function AccountMenu() {
     <div ref={rootRef} className="relative">
       <button
         type="button"
-        aria-label="Conta"
+        aria-label={t('account.menu')}
         aria-haspopup="true"
         aria-expanded={open}
         aria-controls={menuId}
@@ -61,14 +64,15 @@ export function AccountMenu() {
               <p className="truncate text-[12px] font-medium text-muted">{user.email}</p>
             </div>
           )}
+          <LanguageSwitcher className="border-b border-line px-3 py-2" />
           <nav className="pt-1">
             {user?.role === 'admin' && (
               <Link to="/admin/users" className={itemClass} onClick={() => setOpen(false)}>
-                Admin · Usuários
+                {t('account.adminUsers')}
               </Link>
             )}
             <button type="button" className={itemClass} onClick={handleLogout}>
-              Sair
+              {t('account.logout')}
             </button>
           </nav>
         </div>

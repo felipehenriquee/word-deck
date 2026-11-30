@@ -1,9 +1,11 @@
 import { useState, type FormEvent } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
+import { useTranslation } from 'react-i18next'
 
 import { CardBack } from '@/features/cards/components/CardBack'
 import { useAuthStore } from '@/features/auth/store/authStore'
 import { BRAND_NAME } from '@/shared/brand'
+import { LanguageSwitcher } from '@/shared/components/LanguageSwitcher'
 import { PillButton } from '@/shared/components/PillButton'
 import { TextField } from '@/shared/components/TextField'
 
@@ -28,6 +30,7 @@ function EyeIcon({ off }: { off: boolean }) {
 }
 
 export function LoginPage() {
+  const { t } = useTranslation()
   const navigate = useNavigate()
   const location = useLocation()
   const login = useAuthStore((state) => state.login)
@@ -39,7 +42,7 @@ export function LoginPage() {
   const [showPassword, setShowPassword] = useState(false)
   const [touched, setTouched] = useState(false)
 
-  const emailInvalid = !/.+@.+\..+/.test(email)
+  const emailInvalid = email.trim().length === 0
   const passwordInvalid = password.length === 0
 
   async function handleSubmit(e: FormEvent) {
@@ -68,10 +71,10 @@ export function LoginPage() {
       <section className="w-full max-w-sm rounded-[14px] bg-white p-6 shadow-lilac ring-1 ring-line/60 sm:p-8">
         <div className="mb-6 text-center">
           <p className="text-[13px] font-extrabold tracking-[4px] text-link">{BRAND_NAME}</p>
-          <h1 className="mt-2 text-[24px] font-extrabold uppercase tracking-[3px]">Entrar</h1>
-          <p className="mt-1 text-[14px] font-medium text-muted">
-            Continue montando seu deck de palavras
-          </p>
+          <h1 className="mt-2 text-[24px] font-extrabold uppercase tracking-[3px]">
+            {t('login.title')}
+          </h1>
+          <p className="mt-1 text-[14px] font-medium text-muted">{t('login.subtitle')}</p>
         </div>
 
         {error && (
@@ -85,26 +88,26 @@ export function LoginPage() {
 
         <form onSubmit={handleSubmit} className="flex flex-col gap-4" noValidate>
           <TextField
-            label="E-mail"
-            type="email"
+            label={t('login.email')}
+            type="text"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            error={touched && emailInvalid ? 'Informe um e-mail válido' : undefined}
+            error={touched && emailInvalid ? t('login.emailRequired') : undefined}
             autoComplete="email"
           />
 
           <TextField
-            label="Senha"
+            label={t('login.password')}
             type={showPassword ? 'text' : 'password'}
             value={password}
             onChange={(e) => setPassword(e.target.value)}
-            error={touched && passwordInvalid ? 'Campo obrigatório' : undefined}
+            error={touched && passwordInvalid ? t('login.required') : undefined}
             autoComplete="current-password"
             endAdornment={
               <button
                 type="button"
                 onClick={() => setShowPassword((v) => !v)}
-                aria-label={showPassword ? 'Ocultar senha' : 'Mostrar senha'}
+                aria-label={showPassword ? t('login.hidePassword') : t('login.showPassword')}
                 aria-pressed={showPassword}
                 className="mr-1 flex size-11 shrink-0 items-center justify-center rounded-full text-muted hover:bg-tint hover:text-link"
               >
@@ -114,9 +117,11 @@ export function LoginPage() {
           />
 
           <PillButton type="submit" disabled={loading} className="mt-2 w-full">
-            {loading ? 'Entrando…' : 'Entrar'}
+            {loading ? t('login.submitting') : t('login.submit')}
           </PillButton>
         </form>
+
+        <LanguageSwitcher className="mt-6 justify-center" />
       </section>
     </div>
   )

@@ -1,5 +1,7 @@
 import axios, { AxiosError, type InternalAxiosRequestConfig } from 'axios'
 
+import i18n from '@/i18n'
+
 /**
  * Instância única do Axios usada por TODOS os services (global e de feature).
  * Centraliza:
@@ -43,7 +45,7 @@ http.interceptors.response.use(
     const message =
       (error.response?.data as { message?: string } | undefined)?.message ??
       error.message ??
-      'Erro inesperado ao comunicar com a API'
+      i18n.t('common.unexpectedApiError')
 
     return Promise.reject(new Error(message))
   },

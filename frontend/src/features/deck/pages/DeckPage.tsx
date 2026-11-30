@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
+import { useTranslation } from 'react-i18next'
 
 import { WordCard } from '@/features/cards/components/WordCard'
 import { useDeckStore } from '@/features/cards/store/deckStore'
@@ -14,6 +15,7 @@ import { PillLink } from '@/shared/components/PillButton'
 const PAGE_SIZE = 12
 
 export function DeckPage() {
+  const { t } = useTranslation()
   const cards = useDeckStore((state) => state.cards)
   const loading = useDeckStore((state) => state.loading)
   const error = useDeckStore((state) => state.error)
@@ -52,8 +54,12 @@ export function DeckPage() {
 
       <main className="mt-6 flex flex-col gap-6">
         <PageTitle
-          title="Meu deck"
-          subtitle={`${filtered.length} ${filtered.length === 1 ? 'carta' : 'cartas'} · página ${currentPage} de ${totalPages}`}
+          title={t('deck.title')}
+          subtitle={t('deck.subtitle', {
+            cards: t('common.cardCount', { count: filtered.length }),
+            page: currentPage,
+            total: totalPages,
+          })}
         />
 
         <TypeFilter value={type} onChange={changeType} />
@@ -63,21 +69,21 @@ export function DeckPage() {
             role="alert"
             className="rounded-[14px] bg-tint px-4 py-3 text-center text-[14px] font-semibold text-ink"
           >
-            Não foi possível carregar o deck: {error}
+            {t('deck.loadError', { error })}
           </p>
         )}
 
         {loading && cards.length === 0 ? (
           <p className="py-16 text-center text-[14px] font-semibold text-muted">
-            Carregando cartas…
+            {t('deck.loading')}
           </p>
         ) : pageCards.length === 0 ? (
           <div className="flex flex-col items-center gap-4 py-16 text-center">
             <p className="text-[14px] font-semibold text-muted">
-              {type ? 'Nenhuma carta deste tipo no seu deck.' : 'Seu deck ainda está vazio.'}
+              {type ? t('deck.emptyType') : t('deck.empty')}
             </p>
             <PillLink to="/shop" size="md">
-              Abrir um booster
+              {t('common.openBooster')}
             </PillLink>
           </div>
         ) : (
@@ -90,7 +96,7 @@ export function DeckPage() {
       <Modal
         open={selected !== null}
         onClose={() => setSelected(null)}
-        label={selected ? `Carta ${selected.word}` : 'Carta'}
+        label={selected ? t('deck.cardNamed', { word: selected.word }) : t('deck.card')}
       >
         {selected && (
           <div className="flex flex-col items-center gap-4">
@@ -112,7 +118,7 @@ export function DeckPage() {
               >
                 <path d="M6 6 L18 18 M18 6 L6 18" />
               </svg>
-              Fechar
+              {t('common.close')}
             </button>
           </div>
         )}

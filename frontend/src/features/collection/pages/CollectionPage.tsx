@@ -1,3 +1,5 @@
+import { useTranslation } from 'react-i18next'
+
 import { AppTopBar } from '@/shared/components/AppTopBar'
 import { ComingSoonPanel } from '@/shared/components/ComingSoonPanel'
 import { PageTitle } from '@/shared/components/PageTitle'
@@ -5,14 +7,15 @@ import { PillLink } from '@/shared/components/PillButton'
 
 /** Coleção completa (todas as cartas do jogo, com as que faltam). Lógica vem depois. */
 export function CollectionPage() {
+  const { t } = useTranslation()
   return (
     <>
       <AppTopBar backTo="/" />
       <main className="mt-6 flex flex-col gap-8">
-        <PageTitle title="Coleção" subtitle="Todas as cartas do jogo" />
+        <PageTitle title={t('collection.title')} subtitle={t('collection.subtitle')} />
         <ComingSoonPanel
-          title="Coleção completa"
-          description="Aqui você vai ver todas as cartas de cada set, quais já tem e quais ainda faltam para completar a coleção."
+          title={t('collection.panelTitle')}
+          description={t('collection.panelDescription')}
           icon={
             <svg
               aria-hidden="true"
@@ -29,7 +32,7 @@ export function CollectionPage() {
           }
         >
           <PillLink to="/shop" size="md">
-            Abrir um booster
+            {t('common.openBooster')}
           </PillLink>
         </ComingSoonPanel>
       </main>

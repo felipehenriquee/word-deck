@@ -1,15 +1,17 @@
 import { useEffect } from 'react'
 import { NavLink, Outlet } from 'react-router-dom'
+import { useTranslation } from 'react-i18next'
 
 import { AccountMenu } from '@/features/auth/components/AccountMenu'
 import { useAuthStore } from '@/features/auth/store/authStore'
 import { BackLink } from '@/shared/components/BackLink'
 import { BrandLogo } from '@/shared/components/BrandLogo'
 
-const navItems = [{ label: 'Usuários', to: '/admin/users' }]
+const navItems = [{ labelKey: 'admin.users', to: '/admin/users' }] as const
 
 /** Layout da área administrativa (usuários e, depois, o editor de cartas). */
 export function AdminLayout() {
+  const { t } = useTranslation()
   const user = useAuthStore((state) => state.user)
   const fetchCurrentUser = useAuthStore((state) => state.fetchCurrentUser)
 
@@ -31,7 +33,7 @@ export function AdminLayout() {
         </header>
 
         <nav aria-label="Admin" className="mt-6 flex flex-wrap items-center gap-2">
-          <BackLink to="/" label="Voltar ao app" />
+          <BackLink to="/" label={t('admin.backToApp')} />
           {navItems.map((item) => (
             <NavLink
               key={item.to}
@@ -42,7 +44,7 @@ export function AdminLayout() {
                 }`
               }
             >
-              {item.label}
+              {t(item.labelKey)}
             </NavLink>
           ))}
         </nav>

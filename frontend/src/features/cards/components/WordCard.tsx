@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import { useTranslation } from 'react-i18next'
 
 import { CardTypeIcon } from '@/features/cards/components/CardTypeIcon'
 import { CARD_TYPES } from '@/features/cards/constants/cardTypes'
@@ -30,22 +31,27 @@ export interface WordCardProps {
 
 /** Frente da carta em tamanho cheio (base 360×504). */
 export function WordCard({ card, width = BASE_W }: WordCardProps) {
-  const t = CARD_TYPES[card.type]
+  const { t: tr } = useTranslation()
+  const type = CARD_TYPES[card.type]
   const scale = width / BASE_W
   const difficulty = card.difficulty ?? 1
 
   return (
     <div style={{ width, height: BASE_H * scale }}>
       <article
-        aria-label={`${card.word}, ${t.label}, ${card.points} points`}
-        className={`flex h-[504px] w-[360px] origin-top-left flex-col gap-3 rounded-[20px] p-4 text-ink ${t.bgClass} ${t.glowClass}`}
+        aria-label={tr('card.ariaLabel', {
+          word: card.word,
+          type: type.label,
+          points: card.points,
+        })}
+        className={`flex h-[504px] w-[360px] origin-top-left flex-col gap-3 rounded-[20px] p-4 text-ink ${type.bgClass} ${type.glowClass}`}
         style={{ transform: `scale(${scale})` }}
       >
         {/* Topo: tipo + pontuação */}
         <div className="flex h-9 items-center justify-between">
           <div className="flex items-center gap-1.5 rounded-[18px] bg-white py-1.5 pl-[9px] pr-3">
             <CardTypeIcon type={card.type} size={18} variant="outline" />
-            <span className="text-[11px] font-extrabold tracking-[1.4px]">{t.label}</span>
+            <span className="text-[11px] font-extrabold tracking-[1.4px]">{type.label}</span>
           </div>
           <div className="flex items-baseline gap-1 rounded-[18px] bg-white px-3.5 py-0.5">
             <span className="text-[22px] font-extrabold leading-8">{card.points}</span>
@@ -97,7 +103,7 @@ export function WordCard({ card, width = BASE_W }: WordCardProps) {
           <span>{card.number ?? ''}</span>
           <div
             role="img"
-            aria-label={`Dificuldade ${difficulty} de 3`}
+            aria-label={tr('card.difficulty', { level: difficulty })}
             className="flex items-center gap-1"
           >
             {[1, 2, 3].map((n) => (

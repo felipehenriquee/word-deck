@@ -1,3 +1,5 @@
+import { useTranslation } from 'react-i18next'
+
 interface PaginationProps {
   page: number
   totalPages: number
@@ -29,13 +31,17 @@ function Chevron({ dir }: { dir: 'left' | 'right' }) {
 
 /** Paginação com botões redondos de 44px (página atual em degradê). */
 export function Pagination({ page, totalPages, onChange }: PaginationProps) {
+  const { t } = useTranslation()
   const pages = Array.from({ length: totalPages }, (_, i) => i + 1)
 
   return (
-    <nav aria-label="Paginação" className="flex flex-wrap items-center justify-center gap-2">
+    <nav
+      aria-label={t('pagination.label')}
+      className="flex flex-wrap items-center justify-center gap-2"
+    >
       <button
         type="button"
-        aria-label="Página anterior"
+        aria-label={t('pagination.previous')}
         disabled={page <= 1}
         onClick={() => onChange(page - 1)}
         className={`${BTN} ${OTHER}`}
@@ -46,7 +52,7 @@ export function Pagination({ page, totalPages, onChange }: PaginationProps) {
         <button
           key={p}
           type="button"
-          aria-label={`Página ${p}`}
+          aria-label={t('pagination.page', { page: p })}
           aria-current={p === page ? 'page' : undefined}
           onClick={() => onChange(p)}
           className={`${BTN} ${p === page ? CURRENT : OTHER}`}
@@ -56,7 +62,7 @@ export function Pagination({ page, totalPages, onChange }: PaginationProps) {
       ))}
       <button
         type="button"
-        aria-label="Próxima página"
+        aria-label={t('pagination.next')}
         disabled={page >= totalPages}
         onClick={() => onChange(page + 1)}
         className={`${BTN} ${OTHER}`}

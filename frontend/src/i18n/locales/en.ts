@@ -1,0 +1,130 @@
+/** English strings (default language). It is the source of truth for the keys. */
+export const en = {
+  common: {
+    back: 'Back',
+    close: 'Close',
+    cancel: 'Cancel',
+    save: 'Save',
+    actions: 'Actions',
+    openBooster: 'Open a booster',
+    comingSoon: 'COMING SOON',
+    home: 'home',
+    unexpectedApiError: 'Unexpected error while talking to the API',
+    cardCount_one: '{{count}} card',
+    cardCount_other: '{{count}} cards',
+  },
+  language: {
+    label: 'Language',
+    en: 'English',
+    'pt-BR': 'Português',
+  },
+  account: {
+    menu: 'Account',
+    adminUsers: 'Admin · Users',
+    logout: 'Log out',
+  },
+  points: {
+    ariaLabel: 'Your points: {{points}}',
+  },
+  pagination: {
+    label: 'Pagination',
+    previous: 'Previous page',
+    next: 'Next page',
+    page: 'Page {{page}}',
+  },
+  login: {
+    title: 'Log in',
+    subtitle: 'Keep building your word deck',
+    email: 'Email',
+    emailRequired: 'Enter your email',
+    password: 'Password',
+    required: 'Required field',
+    showPassword: 'Show password',
+    hidePassword: 'Hide password',
+    submit: 'Log in',
+    submitting: 'Logging in…',
+  },
+  home: {
+    actions: 'Actions',
+    shop: 'Booster shop',
+    train: 'Train',
+    collection: 'Collection',
+    myDeck: 'MY DECK',
+    deckAriaLabel: 'My deck, {{count}}. Open deck',
+    tapToView: '{{count}} · tap to view',
+  },
+  deck: {
+    title: 'My deck',
+    subtitle: '{{cards}} · page {{page}} of {{total}}',
+    loadError: 'Could not load the deck: {{error}}',
+    loading: 'Loading cards…',
+    emptyType: 'No cards of this type in your deck.',
+    empty: 'Your deck is still empty.',
+    filterLabel: 'Filter by type',
+    filterAll: 'ALL',
+    viewCard: 'View card {{word}}',
+    card: 'Card',
+    cardNamed: 'Card {{word}}',
+  },
+  card: {
+    ariaLabel: '{{word}}, {{type}}, {{points}} points',
+    difficulty: 'Difficulty {{level}} of 3',
+  },
+  booster: {
+    open: 'Open booster',
+    tapToTear: 'Click the booster to tear it open',
+    reset: 'Close and open again',
+  },
+  shop: {
+    title: 'Booster shop',
+    subtitle: 'Tear the booster open and get 4 new cards',
+    loadError: 'Could not load the booster: {{error}}',
+    openAnother: 'Open another booster',
+    added: 'The cards were added to your deck.',
+    viewDeck: 'View my deck',
+  },
+  train: {
+    title: 'Train',
+    subtitle: 'Use the words in your deck in sentences and earn points',
+    panelTitle: 'Training mode',
+    panelDescription:
+      'You will draw cards from your deck and write English sentences using each word. The harder the word, the more points.',
+    reviewDeck: 'Review my deck',
+  },
+  collection: {
+    title: 'Collection',
+    subtitle: 'Every card in the game',
+    panelTitle: 'Full collection',
+    panelDescription:
+      'Here you will see every card in each set, which ones you already have and which ones are still missing to complete the collection.',
+  },
+  admin: {
+    backToApp: 'Back to the app',
+    users: 'Users',
+  },
+  users: {
+    title: 'Users',
+    newUser: '+ New user',
+    name: 'Name',
+    email: 'Email',
+    role: 'Role',
+    status: 'Status',
+    active: 'Active',
+    activeBadge: 'ACTIVE',
+    inactiveBadge: 'INACTIVE',
+    edit: 'Edit {{name}}',
+    remove: 'Remove {{name}}',
+    confirmRemove: 'Remove {{name}}?',
+    empty: 'No users registered.',
+    editTitle: 'Edit user',
+    createTitle: 'New user',
+  },
+  notFound: {
+    message: 'Page not found',
+    backHome: 'Back to home',
+  },
+}
+
+/** Mesma forma do inglês, com todas as folhas como string. */
+type DeepStrings<T> = { [K in keyof T]: T[K] extends string ? string : DeepStrings<T[K]> }
+export type TranslationResources = DeepStrings<typeof en>
